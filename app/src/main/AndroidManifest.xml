@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 🔹 Permissions -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:allowBackup="true"
+        android:label="MediCard"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.MediCard"
+        android:supportsRtl="true">
+
+        <!-- 🔹 FileProvider (Camera Image Support) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.medicard.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- 🔹 Custom Content Provider -->
+        <provider
+            android:name=".MedicalProvider"
+            android:authorities="com.example.medicard.provider"
+            android:enabled="true"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+
+        <!-- 🔹 System Broadcast Receiver -->
+        <receiver
+            android:name=".BatteryReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_LOW" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 🔹 Custom Broadcast Receiver -->
+        <receiver
+            android:name=".SubmitReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.example.medicard.SUBMIT_DATA" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 🔹 Background Service -->
+        <service
+            android:name=".EmergencyService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- 🔹 Activities -->
+        <activity
+            android:name=".AboutAppActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EmergencyTipsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EmergencyCardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MedicalProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false" />
+
+        <!-- 🔹 Launcher Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
